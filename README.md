@@ -4,12 +4,13 @@
 
 Collection of golang projects, with the aim of gaining proficiency
 
-ecom - backend-api project for app idea
-
-# Tests
-http-server
-blog-server
-hello-world
+| Project | What it is | State |
+|---|---|---|
+| `wordpassgen` | Password generator | Builds, checked in CI |
+| `hello-world.go` | First program | Builds, checked in CI |
+| `ecom` | Backend API for an app idea | Unfinished |
+| `http-server`, `blog-server.go` | HTTP server exercises | Unfinished |
+| `gshell` | Small shell | Unfinished |
 
 ## Related projects
 

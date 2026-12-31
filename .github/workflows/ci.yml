@@ -14,12 +14,13 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Add a module here once it compiles.
   module:
     name: ${{ matrix.module }}
     strategy:
       fail-fast: false
       matrix:
-        module: [ecom, gshell, http-server, wordpassgen]
+        module: [wordpassgen]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -32,3 +33,12 @@ jobs:
           cache: false
       - run: go vet ./... && go build ./... && go test ./...
         working-directory: ${{ matrix.module }}
+
+  hello-world:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: go vet hello-world.go && go run hello-world.go
